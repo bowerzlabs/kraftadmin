@@ -18,7 +18,7 @@ import org.springframework.boot.context.properties.NestedConfigurationProperty
 @ConfigurationProperties(prefix = "kraftadmin")
 data class KraftAdminProperties(
     override var enabled: Boolean = false,
-    override var basePath: String = "/admin",
+    override var basePath: String = "/kraft/admin",
     override var title: String = "KraftAdmin",
     override var logoUrl: String? = null,
     override val version: String = BuildInfo.VERSION,
@@ -48,7 +48,7 @@ data class KraftAdminProperties(
 
     class SpringStorageProperties(
         override var uploadDir: String = "uploads/admin",
-        override var publicUrlPrefix: String = "/admin/files"
+        override var publicUrlPrefix: String = "/kraft/admin/files"
     ) : StorageConfig
 
     class SpringSecurityProperties(
