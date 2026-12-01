@@ -6,7 +6,7 @@ import com.kraftadmin.spi.KraftAdminResource
 
 data class KraftAdminConfig(
     val port: Int = 8090,
-    val basePath: String = "/admin",
+    val basePath: String = "/kraft/admin",
     val title: String = "KraftAdmin",
     val mode: Mode = Mode.RUNTIME,
     val environment: Environment = Environment.PROD,
