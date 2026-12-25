@@ -37,9 +37,26 @@ data class KraftAdminProperties(
     @NestedConfigurationProperty
     override var telemetryConfig: TelemetryProperties = TelemetryProperties(),
     @NestedConfigurationProperty
-    override var loggingConfig: KraftAdminLoggingProperties =
-        KraftAdminLoggingProperties()
+    override var loggingConfig: KraftAdminLoggingProperties = KraftAdminLoggingProperties(),
+    /** The entry application's own panel, mounted at [basePath]. */
+    @NestedConfigurationProperty
+    var defaultInstance: DefaultInstanceProperties = DefaultInstanceProperties(),
+    @NestedConfigurationProperty
+    var parentApp: ParentAppProperties = ParentAppProperties(),
+    /** `kraftadmin.modules.<id>.*`: one extra panel per module, mounted at <basePath>/<id>. */
+    var modules: Map<String, KraftAdminModuleProperties> = emptyMap(),
 ) : KraftAdminPropertiesConfig {
+
+    class DefaultInstanceProperties(
+        var enabled: Boolean = true,
+        /** Empty = every entity that no module panel claims. */
+        var entityPackages: List<String> = emptyList(),
+    )
+
+    class ParentAppProperties(
+        var url: String = "/",
+        var label: String = "Back to application",
+    )
 
     class SpringThemeProperties(
         override var primaryColor: String = "#3b82f6",
@@ -60,6 +77,8 @@ data class KraftAdminProperties(
         override var basicAuth: BasicAuthConfig = BasicAuthConfig(),
         override var allowedUsers: Set<String> = emptySet(),
         override var userPermissions: Map<String, Set<String>> = emptyMap(),
+        /** One sign-in covers every panel under kraftadmin.base-path. */
+        var sharedSession: Boolean = true,
     ) : SecurityConfig
 
     class SpringPaginationProperties(
@@ -87,9 +106,7 @@ data class KraftAdminProperties(
         override val secretKey: String? = null
     ) : TelemetryConfig
 
-
     data class KraftAdminLoggingProperties(
         override var enabled: Boolean = true
     ) : LoggingConfig
-
 }
